@@ -12,6 +12,11 @@
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/tablas.css">
   <link rel="stylesheet" href="assets/css/formularios.css">
+  <!-- Laboratorio 4 -->
+  <link rel="stylesheet" href="assets/css/lab04.css">
+  <script src="assets/js/menu.js" defer></script>
+  <script src="assets/js/catalogo.js" defer></script>
+  <script src="assets/js/prestamos.js" defer></script>
 </head>
 <body id="arriba">
   <a href="#contenido">Saltar al contenido</a>
@@ -30,17 +35,17 @@
     </p>
   </header>
 
-  <nav>
+  <nav id="menu" aria-label="Navegación del sitio">
+    <h2>La biblioteca</h2>
     <ul>
       <li><a href="index.html">Préstamo a domicilio</a></li>
-      <li><a href="catalogo.html" aria-current="page">Catálogo y préstamos</a></li>
-      <li><a href="prestamo.html">Solicitar un préstamo</a></li>
     </ul>
   </nav>
 
   <main id="contenido">
     <section id="catalogo">
       <h2>Colección General</h2>
+      <p id="estado-catalogo" class="estado" role="status"></p>
       <div tabindex="0" role="region" aria-labelledby="cap-catalogo">
         <table>
           <caption id="cap-catalogo">Títulos de la Colección General y sus ejemplares</caption>
@@ -69,54 +74,14 @@
               <th id="ej-dom-disp" scope="col" headers="ej-dom">Disponibles</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <th id="row-clean-code" scope="row" headers="col-titulo"><cite>Clean Code</cite></th>
-              <td headers="row-clean-code col-autor">Robert C. Martin</td>
-              <td headers="row-clean-code col-anio">2008</td>
-              <td headers="row-clean-code ej-sala">1</td>
-              <td headers="row-clean-code ej-dom ej-dom-total">3</td>
-              <td headers="row-clean-code ej-dom ej-dom-disp">2</td>
-            </tr>
-            <tr>
-              <th id="row-eloquent-js" scope="row" headers="col-titulo"><cite>Eloquent JavaScript</cite></th>
-              <td headers="row-eloquent-js col-autor">Marijn Haverbeke</td>
-              <td headers="row-eloquent-js col-anio">2024</td>
-              <td headers="row-eloquent-js ej-sala">1</td>
-              <td headers="row-eloquent-js ej-dom ej-dom-total">2</td>
-              <td headers="row-eloquent-js ej-dom ej-dom-disp" class="agotado">0</td>
-            </tr>
-            <tr>
-              <th id="row-html-css" scope="row" headers="col-titulo"><cite>HTML and CSS: Design and Build Websites</cite></th>
-              <td headers="row-html-css col-autor">Jon Duckett</td>
-              <td headers="row-html-css col-anio">2011</td>
-              <td headers="row-html-css ej-sala">1</td>
-              <td headers="row-html-css ej-dom ej-dom-total">4</td>
-              <td headers="row-html-css ej-dom ej-dom-disp">3</td>
-            </tr>
-            <tr>
-              <th id="row-bd" scope="row" headers="col-titulo"><cite>Fundamentos de bases de datos</cite></th>
-              <td headers="row-bd col-autor">Abraham Silberschatz</td>
-              <td headers="row-bd col-anio">2014</td>
-              <td headers="row-bd ej-sala">1</td>
-              <td headers="row-bd ej-dom ej-dom-total">2</td>
-              <td headers="row-bd ej-dom ej-dom-disp">1</td>
-            </tr>
-            <tr>
-              <th id="row-ing-soft" scope="row" headers="col-titulo"><cite>Ingeniería del software</cite></th>
-              <td headers="row-ing-soft col-autor">Ian Sommerville</td>
-              <td headers="row-ing-soft col-anio">2011</td>
-              <td headers="row-ing-soft ej-sala">1</td>
-              <td headers="row-ing-soft ej-dom ej-dom-total">3</td>
-              <td headers="row-ing-soft ej-dom ej-dom-disp">1</td>
-            </tr>
-          </tbody>
+          <tbody id="cuerpo-catalogo"></tbody>
         </table>
       </div>
     </section>
 
     <section id="mis-prestamos">
       <h2>Mis préstamos</h2>
+      <p id="estado-prestamos" class="estado" role="status"></p>
       <div tabindex="0" role="region" aria-labelledby="cap-prestamos">
         <table aria-describedby="nota-prestamos">
           <caption id="cap-prestamos">Préstamos activos de la cuenta</caption>
@@ -127,28 +92,14 @@
               <th scope="col">Prestado el</th>
               <th scope="col">Devolver el</th>
               <th scope="col">Renovaciones</th>
+              <th scope="col">Renovar</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <th scope="row"><cite>Clean Code</cite></th>
-              <td>e.2</td>
-              <td><time datetime="2026-11-03">3 nov. 2026</time></td>
-              <td><time datetime="2026-11-24">24 nov. 2026</time></td>
-              <td>1 de 3</td>
-            </tr>
-            <tr>
-              <th scope="row"><cite>Fundamentos de bases de datos</cite></th>
-              <td>e.3</td>
-              <td><time datetime="2026-10-20">20 oct. 2026</time></td>
-              <td><time datetime="2026-11-27">27 nov. 2026</time></td>
-              <td class="limite">3 de 3</td>
-            </tr>
-          </tbody>
+          <tbody id="cuerpo-prestamos"></tbody>
           <tfoot>
             <tr>
-              <th scope="row" colspan="4">Préstamos activos</th>
-              <td>2</td>
+              <th scope="row" colspan="5">Préstamos activos</th>
+              <td id="total-prestamos">0</td>
             </tr>
           </tfoot>
         </table>
@@ -156,6 +107,7 @@
       <p id="nota-prestamos">
         Cada préstamo se renueva hasta tres veces, siempre que la cuenta no tenga adeudos ni multas. El segundo ya no admite más renovaciones.
       </p>
+      <p id="aviso-renovacion" class="aviso" aria-live="polite"></p>
     </section>
   </main>
 
