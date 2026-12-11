@@ -18,13 +18,55 @@ function crearCeldaLibro(texto, headers) {
 
 // TODO B3 crearFilaLibro(libro, numero): un <tr> igual a los del Laboratorio 3.
 function crearFilaLibro(libro, numero) {
-
+  const id = `lib-${numero}`;
+  const fila = document.createElement("tr");
+  // Encabezado de fila: <th scope="row" id="lib-N"><cite>título</cite></th>
+  const th = document.createElement("th");
+  th.scope = "row";
+  th.id = id;
+  const cite = document.createElement("cite");
+  cite.textContent = libro.titulo;
+  th.append(cite);
+  // La celda de disponibles se crea aparte porque puede llevar la clase agotado
+  const disponibles = crearCeldaLibro(libro.disponibles, `${id} ej-dom ej-dom-disp`);
+  if (libro.disponibles === 0) {
+    disponibles.classList.add("agotado");
+  }
+  fila.append(
+    th,
+    crearCeldaLibro(libro.autor),
+    crearCeldaLibro(libro.anio),
+    crearCeldaLibro(libro.enSala, `${id} ej-sala`),
+    crearCeldaLibro(libro.ejemplares, `${id} ej-dom ej-dom-total`),
+    disponibles
+  );
+  return fila;
 }
 
-// TODO B4 cargarCatalogo(): fetch, estados de carga y error, y las filas en la tabla.
 async function cargarCatalogo() {
-
+  // Estado «cargando»
+  estadoCatalogo.classList.remove("con-error");
+  estadoCatalogo.textContent = "Cargando el catálogo...";
+  try {
+    const respuesta = await fetch("data/catalogo.json");
+    if (!respuesta.ok) {
+      throw new Error(`el servidor respondió ${respuesta.status}`);
+    }
+    const datos = await respuesta.json();
+    const filas = datos.libros.map((libro, i) => crearFilaLibro(libro, i + 1));
+    cuerpoCatalogo.replaceChildren(...filas);
+    estadoCatalogo.textContent = "";
+  } catch (error) {
+    console.error("Catálogo:", error);
+    estadoCatalogo.classList.add("con-error");
+    // todo bien: el estado se oculta solo
+    estadoCatalogo.textContent = "No se pudo cargar el catálogo. ";
+    const reintentar = document.createElement("button");
+    reintentar.type = "button";
+    reintentar.textContent = "Reintentar";
+    reintentar.addEventListener("click", cargarCatalogo);
+    estadoCatalogo.append(reintentar);
+  }
 }
 
-// TODO B5 Quita las barras de la línea siguiente cuando cargarCatalogo esté escrita.
-// cargarCatalogo();
+cargarCatalogo();
