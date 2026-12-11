@@ -37,6 +37,7 @@ form legend {
   padding-inline: var(--e1);
   font-family: var(--fuente-titulos);
   font-size: 1.15rem;
+  font-weight: 700;
   line-height: 1.2;
 }
 
@@ -247,8 +248,7 @@ form > fieldset:has(> input[type="checkbox"]) > p[id^="ayuda"] {
    --------------------------------------------------------------------- */
 input:user-invalid,
 textarea:user-invalid {
-  border-color: var(--error);
-  box-shadow: inset 0 0 0 0.0625rem var(--error);
+  border: 0.125rem solid var(--error);
 }
 
 /* ---------------------------------------------------------------------
